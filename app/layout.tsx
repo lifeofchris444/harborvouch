@@ -13,7 +13,7 @@ const SITE_URL = "https://www.harborfreightdiscounts.com"
 const SITE_NAME = "Harbor Freight Discounts"
 const TITLE = "The Harbor Freight Discounts They Don't Advertise"
 const DESCRIPTION =
-  "Discover how shoppers are unlocking hidden discount codes on power tools, hand tools, automotive gear, and outdoor equipment. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
+  "Discover how shoppers are unlocking hidden Harbor Freight discounts this Black Friday and Christmas — on power tools, tool storage, garage gear, and stocking stuffers. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,14 +22,17 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "Harbor Freight discount code",
+    "Harbor Freight coupon",
     "Harbor Freight promo code",
-    "Harbor Freight discounts",
-    "Harbor Freight tool deals",
-    "Harbor Freight rewards program",
-    "power tool and air compressor deals",
-    "hand tool and tool storage deals",
-    "automotive jack and lifting deals",
-    "generator and pressure washer deals",
+    "Harbor Freight Black Friday",
+    "Harbor Freight Black Friday deals",
+    "Harbor Freight power tools",
+    "Harbor Freight tool storage",
+    "Harbor Freight tool chest",
+    "Harbor Freight automotive",
+    "Harbor Freight floor jack",
+    "Harbor Freight Christmas gifts",
+    "Harbor Freight stocking stuffers",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -49,6 +52,14 @@ export const metadata: Metadata = {
     },
   },
   generator: "v0.app",
+  icons: {
+    icon: [
+      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -59,9 +70,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
-        width: 1024,
-        height: 1024,
-        alt: "A cordless drill, circular saw and red air compressor beside a chrome wrench set and socket set on a red rolling tool chest, a red hydraulic floor jack with two steel jack stands, and a portable generator with a pressure washer wand and yellow tripod work light floating on a deep red background",
+        width: 1376,
+        height: 768,
+        alt: "Christmas flat-lay of a cordless drill, a red tool chest drawer of wrenches and sockets, a floor jack, a work light, a stocking of hand tools, and a gift box on a deep red background",
       },
     ],
   },
@@ -77,7 +88,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#D71920",
+  themeColor: "#D2232A",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -92,7 +103,7 @@ export default function RootLayout({
     <html lang="en" className="bg-white">
       <body className={`${inter.variable} font-sans antialiased`}>
         {children}
-        <Analytics />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )

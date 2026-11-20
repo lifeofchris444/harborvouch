@@ -1,14 +1,33 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 
-const AFFILIATE_LINK = "https://trksy.org/aff_c?offer_id=4397&aff_id=26188"
+const AFFILIATE_LINK = "https://giftclick.org/?offer_id=4397&aff_id=26188"
 
-const RED = "#D71920"
-const RED_DEEP = "#5E0A0E"
-const RED_BRIGHT = "#EF4136"
-const INK = "#111213"
+const ACCENT = "#D2232A"
+const ACCENT_BRIGHT = "#F2545B"
+const ACCENT_DEEP = "#0A0A0A"
+const EVERGREEN = "#1E5B3E"
+const SPARK_BLUSH = "#F5B3B6"
+const ACCENT_NUMERAL = "#F7D3D4"
+const ACCENT_TINT = "#FCE6E7"
+const SECTION_TINT = "#FFF6F6"
+const INK = "#111111"
+
+const HERO_GRADIENT = `linear-gradient(165deg, #3A0A0D 0%, #161012 55%, ${ACCENT_DEEP} 100%)`
+
+const GIFT_ICON =
+  "M4 10h16v10.5H4z M3 6.5h18V10H3z M12 6.5v14 M12 6.5c-1.8 0-4.2-.6-4.2-2.2 0-1.3 1.4-1.8 2.4-1.2 1 .6 1.8 2 1.8 3.4z M12 6.5c1.8 0 4.2-.6 4.2-2.2 0-1.3-1.4-1.8-2.4-1.2-1 .6-1.8 2-1.8 3.4z"
+const TREE_ICON = "M12 3l4.5 6H14l4 5.5h-3l4 5.5H5l4-5.5H6l4-5.5H7.5z M12 20v1.5"
+const SNOWFLAKE_ICON =
+  "M12 3v18 M4.2 7.5l15.6 9 M4.2 16.5l15.6-9 M9.8 4.8L12 7l2.2-2.2 M9.8 19.2L12 17l2.2 2.2"
+const WRENCH_ICON =
+  "M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
+const TOOLBOX_ICON =
+  "M3 9h18v10.5H3z M8 9V6.5A1.5 1.5 0 019.5 5h5A1.5 1.5 0 0116 6.5V9 M3 13.5h18 M10.5 12.3h3v2.4h-3z"
+const CAR_ICON =
+  "M3.5 16.5V12l2-5h13l2 5v4.5z M3.5 12h17 M7.5 19.8a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z M16.5 19.8a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z"
+const STOCKING_ICON = "M8 3h7.5v9.2l-2.8 5.3a3.6 3.6 0 01-6.4-3.3L8 11.2z M8 6.6h7.5"
 
 const STEPS = [
   {
@@ -19,41 +38,41 @@ const STEPS = [
   { t: "Enter your email", d: "Quick 30-second signup process.", icon: "M3 7l9 6 9-6 M3.5 5.5h17v13h-17z" },
   {
     t: "Complete the survey",
-    d: "Share your shopping preferences.",
+    d: "Share your holiday shopping preferences.",
     icon: "M5 6a2 2 0 012-2h10a2 2 0 012 2v13a2 2 0 01-2 2H7a2 2 0 01-2-2V6z M9 10h6 M9 14h6",
   },
   {
     t: "Complete 5+ deals",
     d: "Simple tasks like app downloads & trials.",
-    icon: "M3 10h18v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z M12 10v11 M3 14h18 M12 10c-2.5 0-4-1.2-4-2.8C8 5.5 10 5 12 7c2-2 4-1.5 4 .2 0 1.6-1.5 2.8-4 2.8z",
+    icon: GIFT_ICON,
   },
   {
     t: "Receive your discount",
-    d: "Delivered straight to your inbox.",
+    d: "Delivered straight to your inbox — just in time for Black Friday.",
     icon: "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 01-10 0V4z M7 6H4v1a4 4 0 004 4 M17 6h3v1a4 4 0 01-4 4",
   },
 ]
 
 const CATEGORIES = [
   {
-    t: "Power Tools & Air",
-    d: "Drills, saws, grinders, and air compressor setups.",
-    icon: "M4 9h8v6H4a1 1 0 01-1-1V10a1 1 0 011-1z M12 10h4l4-3v10l-4-3h-4 M6 15v4h3v-4",
+    t: "Black Friday Power Tools",
+    d: "Cordless drills, impact drivers, saws, and air tools — stock the workshop with the gear you've had your eye on all year.",
+    icon: WRENCH_ICON,
   },
   {
-    t: "Hand Tools & Storage",
-    d: "Wrench sets, sockets, and rolling tool chests.",
-    icon: "M14.5 4a4.5 4.5 0 00-4 6.5L4 17v3h3l6.5-6.5A4.5 4.5 0 0014.5 4z M17 7l3-3 M3 4h7v4H3z",
+    t: "Tool Storage & Workbenches",
+    d: "Rolling tool chests, cabinets, and heavy-duty workbenches to finally get the garage organized for the new year.",
+    icon: TOOLBOX_ICON,
   },
   {
-    t: "Automotive & Lifting",
-    d: "Floor jacks, jack stands, and engine hoists.",
-    icon: "M3 16h18 M5 16l2-5h10l2 5 M6.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M17.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M9 11V7h6v4",
+    t: "Automotive & Garage Gear",
+    d: "Floor jacks, jump starters, battery chargers, and work lights for keeping every vehicle running through winter.",
+    icon: CAR_ICON,
   },
   {
-    t: "Outdoor & Generators",
-    d: "Generators, pressure washers, and work lights.",
-    icon: "M4 8h13a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2v-7a2 2 0 012-2z M7 8V5h7v3 M20 12h2v4h-2 M8 13l3 3 M8 16l3-3",
+    t: "Christmas Gifts & Stocking Stuffers",
+    d: "Socket sets, multitools, headlamps, and tape measures that make easy, practical gifts for every DIYer on your list.",
+    icon: STOCKING_ICON,
   },
 ]
 
@@ -64,21 +83,21 @@ const FAQS = [
   },
   {
     q: "How many do I need?",
-    a: "Complete 5+ deals to receive your reward. The more deals you complete, the faster you can receive your discount code.",
+    a: "Complete 5+ deals to receive your reward. The more deals you complete, the faster you can receive your discount code toward your Harbor Freight order.",
   },
   {
     q: "How long do they take?",
-    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two.",
+    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two — plenty of time before Black Friday.",
   },
 ]
 
 const AVATARS = [
-  { src: "/avatars/hf-shopper-1.png", alt: "Smiling man with a short grey beard in a flannel work shirt" },
-  { src: "/avatars/hf-shopper-2.png", alt: "Smiling woman with hair tied back in a canvas work jacket" },
-  { src: "/avatars/hf-shopper-3.png", alt: "Smiling Black man in a grey work t-shirt" },
+  { src: "/avatars/hf-shopper-1.webp", alt: "Man in his late 40s with a graying beard in a red flannel shirt in a home garage" },
+  { src: "/avatars/hf-shopper-2.webp", alt: "Latina woman in her late 30s in a tan canvas work jacket in a garage workshop" },
+  { src: "/avatars/hf-shopper-3.webp", alt: "Black man in his early 50s with a gray beard and beanie in a garage workshop" },
 ]
 
-function Icon({ d, className = "w-6 h-6", color = RED }: { d: string; className?: string; color?: string }) {
+function Icon({ d, className = "w-6 h-6", color = ACCENT }: { d: string; className?: string; color?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -99,11 +118,11 @@ function Icon({ d, className = "w-6 h-6", color = RED }: { d: string; className?
 
 function CTAButton({
   children,
-  dark = false,
+  brand = false,
   large = false,
 }: {
   children: React.ReactNode
-  dark?: boolean
+  brand?: boolean
   large?: boolean
 }) {
   return (
@@ -114,7 +133,7 @@ function CTAButton({
       className={`cta-btn group inline-flex items-center gap-2 rounded-full font-semibold ${
         large ? "px-9 py-4 text-lg" : "px-7 py-3.5 text-base"
       }`}
-      style={dark ? { backgroundColor: RED, color: "#FFFFFF" } : { backgroundColor: "#FFFFFF", color: INK }}
+      style={brand ? { backgroundColor: ACCENT, color: "#FFFFFF" } : { backgroundColor: "#FFFFFF", color: INK }}
     >
       {children}
       <svg
@@ -141,19 +160,19 @@ function TimelineRow({ step, index }: { step: (typeof STEPS)[number]; index: num
         className={`hidden md:flex items-center ${leftSide ? "md:order-3 justify-start" : "md:order-1 justify-end"}`}
         aria-hidden="true"
       >
-        <span className="font-black text-6xl lg:text-7xl leading-none select-none" style={{ color: "#F6DCDC" }}>
+        <span className="font-black text-6xl lg:text-7xl leading-none select-none" style={{ color: ACCENT_NUMERAL }}>
           0{index + 1}
         </span>
       </div>
 
       <div className="order-1 md:order-2 flex justify-center self-start md:self-center pt-1 md:pt-0">
         <div
-          className="t-node w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm z-10"
+          className="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm z-10"
           style={{
-            backgroundColor: RED,
-            borderColor: RED,
+            backgroundColor: ACCENT,
+            borderColor: ACCENT,
             color: "#FFFFFF",
-            boxShadow: "0 8px 22px rgba(215,25,32,.35)",
+            boxShadow: "0 8px 22px rgba(0,0,0,.25)",
           }}
         >
           {index + 1}
@@ -168,9 +187,9 @@ function TimelineRow({ step, index }: { step: (typeof STEPS)[number]; index: num
         <div className={`flex items-start gap-4 ${leftSide ? "md:flex-row-reverse md:text-right" : ""}`}>
           <div
             className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center"
-            style={{ backgroundColor: "#FBE5E5" }}
+            style={{ backgroundColor: ACCENT_TINT }}
           >
-            <Icon d={step.icon} color={RED} className="w-6 h-6" />
+            <Icon d={step.icon} className="w-6 h-6" />
           </div>
           <div className="flex-1">
             <h3 className="font-bold text-lg leading-snug">{step.t}</h3>
@@ -182,6 +201,15 @@ function TimelineRow({ step, index }: { step: (typeof STEPS)[number]; index: num
   )
 }
 
+function StatusBadge() {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-sm font-medium text-white">
+      <span className="w-2 h-2 rounded-full bg-green-400 pulse-dot" />
+      {"Applications Open"}
+    </span>
+  )
+}
+
 export default function HarborFreightRewardLander() {
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -189,31 +217,31 @@ export default function HarborFreightRewardLander() {
     <div className="min-h-screen bg-white antialiased overflow-x-hidden font-sans" style={{ color: INK }}>
       <style>{`
         .cta-btn { transition: transform .15s ease, box-shadow .2s ease; }
-        .cta-btn:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(0,0,0,0.22); }
+        .cta-btn:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(0,0,0,0.30); }
         .cta-btn:active { transform: scale(0.98); }
 
-        .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .5; animation: orbDrift 12s ease-in-out infinite; }
+        .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .45; animation: orbDrift 12s ease-in-out infinite; }
         @keyframes orbDrift {
           0%, 100% { transform: translate(0,0) scale(1); }
           50% { transform: translate(30px, -30px) scale(1.15); }
         }
 
-        .drifter { position: absolute; opacity: .18; animation: drift 9s ease-in-out infinite; }
+        .drifter { position: absolute; opacity: .2; animation: drift 9s ease-in-out infinite; }
         @keyframes drift {
           0%, 100% { transform: translateY(0) rotate(0deg); }
           50% { transform: translateY(-22px) rotate(8deg); }
         }
 
         .cat-card { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; }
-        .cat-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 24px 48px rgba(17,18,19,0.12); }
+        .cat-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 24px 48px rgba(17,24,39,0.12); }
         .cat-card:hover .cat-icon { transform: translateY(-4px) rotate(4deg) scale(1.08); }
         .cat-icon { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
-        .card-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(215,25,32,0.05) 47%, rgba(255,255,255,0.55) 52%, transparent 65%); background-size: 260% 100%; animation: cardShine 7s ease-in-out infinite; }
+        .card-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(110,96,82,0.05) 47%, rgba(255,255,255,0.55) 52%, transparent 65%); background-size: 260% 100%; animation: cardShine 7s ease-in-out infinite; }
         @keyframes cardShine { 0%, 55% { background-position: 135% 0; } 85%, 100% { background-position: -60% 0; } }
         .icon-bob { animation: iconBob 4.5s ease-in-out infinite; }
         @keyframes iconBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-5deg); } }
-        .cat-spark { position: absolute; top: 16px; right: 18px; color: #D71920; animation: sparkTwinkle 3.4s ease-in-out infinite; }
-        @keyframes sparkTwinkle { 0%, 100% { transform: scale(.75) rotate(0deg); opacity: .15; } 50% { transform: scale(1.2) rotate(25deg); opacity: .45; } }
+        .cat-spark { position: absolute; top: 16px; right: 18px; color: ${SPARK_BLUSH}; animation: sparkTwinkle 3.4s ease-in-out infinite; }
+        @keyframes sparkTwinkle { 0%, 100% { transform: scale(.75) rotate(0deg); opacity: .35; } 50% { transform: scale(1.2) rotate(25deg); opacity: .9; } }
 
         .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.16,1,.3,1); }
         .faq-body.open { grid-template-rows: 1fr; }
@@ -223,78 +251,66 @@ export default function HarborFreightRewardLander() {
         @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
 
         .t-card { transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s ease, box-shadow .25s ease; }
-        .t-card:hover { transform: translateY(-6px); border-color: rgba(215,25,32,.35); box-shadow: 0 18px 44px rgba(215,25,32,.12); }
-        .t-rail-fill { background: linear-gradient(180deg, #EF4136, #D71920); }
-
-        .spark { position: absolute; bottom: -12px; border-radius: 9999px; background: rgba(255,255,255,.75); animation: sparkRise linear infinite; }
-        @keyframes sparkRise {
-          0% { transform: translateY(0) scale(1); opacity: 0; }
-          12% { opacity: .8; }
-          100% { transform: translateY(-560px) scale(.3); opacity: 0; }
-        }
+        .t-card:hover { transform: translateY(-6px); border-color: rgba(0,0,0,.25); box-shadow: 0 18px 44px rgba(0,0,0,.10); }
+        .t-rail-fill { background: linear-gradient(180deg, ${ACCENT_BRIGHT}, ${ACCENT}); }
 
         @media (prefers-reduced-motion: reduce) {
-          *, .orb, .drifter, .card-shine, .icon-bob, .cat-spark, .spark, .pulse-dot { animation: none !important; transition: none !important; }
+          *, .orb, .drifter, .card-shine, .icon-bob, .cat-spark, .pulse-dot { animation: none !important; transition: none !important; }
         }
       `}</style>
 
       {/* ── HERO ────────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ background: `linear-gradient(170deg, ${RED_BRIGHT} 0%, ${RED} 45%, ${RED_DEEP} 100%)` }}
-      >
-        <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: "#F2645C" }} />
-        <div className="orb w-80 h-80 top-1/3 -right-20" style={{ backgroundColor: "#5E0A0E", animationDelay: "-6s" }} />
+      <section className="relative overflow-hidden" style={{ background: HERO_GRADIENT }}>
+        <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: SPARK_BLUSH, opacity: 0.25 }} />
+        <div className="orb w-80 h-80 top-1/3 -right-20" style={{ backgroundColor: EVERGREEN, opacity: 0.45, animationDelay: "-6s" }} />
         <div className="drifter left-[8%] top-[30%]">
-          <Icon
-            d="M14.5 4a4.5 4.5 0 00-4 6.5L4 17v3h3l6.5-6.5A4.5 4.5 0 0014.5 4z M17 7l3-3"
-            color="#fff"
-            className="w-8 h-8"
-          />
+          <Icon d={TREE_ICON} color="#FFFFFF" className="w-9 h-9" />
         </div>
         <div className="drifter right-[10%] top-[18%]" style={{ animationDelay: "-3s" }}>
-          <Icon
-            d="M4 9h8v6H4a1 1 0 01-1-1V10a1 1 0 011-1z M12 10h4l4-3v10l-4-3h-4 M6 15v4h3v-4"
-            color="#fff"
-            className="w-9 h-9"
-          />
+          <Icon d={SNOWFLAKE_ICON} color="#FFFFFF" className="w-9 h-9" />
         </div>
         <div className="drifter left-[16%] bottom-[12%]" style={{ animationDelay: "-5s" }}>
-          <Icon d="M3 16h18 M5 16l2-5h10l2 5 M9 11V7h6v4" color="#fff" className="w-8 h-8" />
+          <Icon d={GIFT_ICON} color="#FFFFFF" className="w-9 h-9" />
+        </div>
+        <div className="drifter right-[14%] bottom-[18%]" style={{ animationDelay: "-7s" }}>
+          <Icon d={SNOWFLAKE_ICON} color="#FFFFFF" className="w-8 h-8" />
         </div>
 
-        <div className="relative mx-auto max-w-3xl px-6 pt-12 pb-20 md:pt-20 md:pb-24 text-center">
-          <div className="text-white">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-sm font-medium">
-              <span className="w-2 h-2 rounded-full bg-green-400 pulse-dot" />
-              Applications Open
-            </span>
-            <h1 className="mt-6 font-black tracking-tight leading-[1.05] text-[1.5rem] min-[368px]:text-[1.7rem] min-[400px]:text-[1.9rem] min-[432px]:text-[2.05rem] min-[464px]:text-[2.25rem] min-[496px]:text-[2.4rem] min-[528px]:text-[2.55rem] min-[560px]:text-[2.75rem] min-[608px]:text-[3rem] min-[640px]:text-[3.15rem] min-[672px]:text-[3.35rem] min-[704px]:text-[3.5rem] min-[736px]:text-[3.7rem] min-[768px]:text-[3.85rem] text-balance">
-              {"The Harbor Freight Discounts They Don't Advertise"}
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-white/85 max-w-xl mx-auto leading-relaxed text-pretty">
-              Discover how shoppers are unlocking hidden discount codes on power tools, hand tools, automotive gear, and
-              outdoor equipment.
-            </p>
-            <div className="mt-9 flex items-center justify-center gap-x-5 gap-y-9 flex-wrap">
-              <CTAButton large>Apply Now</CTAButton>
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {AVATARS.map((a) => (
-                    <Image
-                      key={a.src}
-                      src={a.src || "/placeholder.svg"}
+        <div className="relative mx-auto max-w-3xl px-6 pt-12 pb-20 md:pt-20 md:pb-24 text-center text-white">
+          <StatusBadge />
+          <h1 className="mt-6 font-black tracking-tight leading-[1.05] text-[1.5rem] min-[368px]:text-[1.7rem] min-[400px]:text-[1.9rem] min-[432px]:text-[2.05rem] min-[464px]:text-[2.25rem] min-[496px]:text-[2.4rem] min-[528px]:text-[2.55rem] min-[560px]:text-[2.75rem] min-[608px]:text-[3rem] min-[640px]:text-[3.15rem] min-[672px]:text-[3.35rem] min-[704px]:text-[3.5rem] min-[736px]:text-[3.7rem] min-[768px]:text-[3.85rem] text-balance">
+            {"The Harbor Freight Discounts They Don't Advertise"}
+          </h1>
+          <p className="mt-6 text-lg md:text-xl max-w-xl mx-auto leading-relaxed text-pretty text-white/85">
+            {
+              "Discover how shoppers are unlocking hidden Harbor Freight discounts this Black Friday and Christmas — on power tools, tool storage, garage gear, and stocking stuffers."
+            }
+          </p>
+          <div className="mt-9 flex items-center justify-center gap-x-5 gap-y-9 flex-wrap">
+            <CTAButton large>Apply Now</CTAButton>
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-2">
+                {AVATARS.map((a) => (
+                  <span
+                    key={a.src}
+                    className="w-11 h-11 rounded-full border-2 border-white overflow-hidden inline-block shadow-md"
+                    style={{ backgroundColor: ACCENT_BRIGHT }}
+                  >
+                    <img
+                      src={a.src}
                       alt={a.alt}
-                      width={72}
-                      height={72}
-                      className="w-9 h-9 rounded-full border-2 border-white/60 object-cover"
+                      width={88}
+                      height={88}
+                      className="w-full h-full object-cover text-transparent"
+                      loading="eager"
+                      decoding="async"
                     />
-                  ))}
-                </div>
-                <span className="text-white/80 text-sm leading-tight max-w-[200px] text-left">
-                  {"Join 12,000+ shoppers who've already claimed their discounts"}
-                </span>
+                  </span>
+                ))}
               </div>
+              <span className="text-sm leading-tight max-w-[200px] text-left text-white/80">
+                {"Join 12,000+ shoppers who've already claimed their discounts"}
+              </span>
             </div>
           </div>
         </div>
@@ -304,7 +320,7 @@ export default function HarborFreightRewardLander() {
       <section className="relative overflow-hidden bg-white">
         <div className="relative mx-auto max-w-5xl px-6 py-16 md:py-20">
           <div className="text-center">
-            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: RED }}>
+            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: ACCENT }}>
               How it works
             </div>
             <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
@@ -322,24 +338,22 @@ export default function HarborFreightRewardLander() {
           </div>
 
           <div className="mt-10 text-center">
-            <CTAButton dark large>
+            <CTAButton brand large>
               Apply Now
             </CTAButton>
           </div>
         </div>
       </section>
 
-      {/* ── WHAT YOUR DISCOUNT COVERS ───────────────────── */}
-      <section style={{ backgroundColor: "#F7F7F8" }}>
+      {/* ── CATEGORIES ──────────────────����───────────────── */}
+      <section style={{ backgroundColor: SECTION_TINT }}>
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20 text-center">
-          <div>
-            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: RED }}>
-              Unlock rewards
-            </div>
-            <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
-              What You Can Do With Your Discount
-            </h2>
+          <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: EVERGREEN }}>
+            Black Friday &amp; Christmas Style
           </div>
+          <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
+            What You Can Do With Your Discount This Black Friday
+          </h2>
 
           <div className="mt-12 grid sm:grid-cols-2 gap-5 text-left">
             {CATEGORIES.map((c, i) => (
@@ -355,7 +369,7 @@ export default function HarborFreightRewardLander() {
                 </span>
                 <div
                   className="cat-icon w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center"
-                  style={{ backgroundColor: "#FBE5E5" }}
+                  style={{ backgroundColor: ACCENT_TINT }}
                 >
                   <div className="icon-bob" style={{ animationDelay: `${i * 0.6}s` }}>
                     <Icon d={c.icon} className="w-7 h-7" />
@@ -374,14 +388,10 @@ export default function HarborFreightRewardLander() {
       {/* ── FAQ ─────────────────────────────────────────── */}
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-16 md:py-20 text-center">
-          <div>
-            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: RED }}>
-              Questions &amp; answers
-            </div>
-            <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
-              Frequently Asked Questions
-            </h2>
+          <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: ACCENT }}>
+            Questions &amp; answers
           </div>
+          <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">Frequently Asked Questions</h2>
 
           <div className="mt-10 flex flex-col gap-4 text-left">
             {FAQS.map((f, i) => (
@@ -395,7 +405,7 @@ export default function HarborFreightRewardLander() {
                   <span className="font-bold text-lg">{f.q}</span>
                   <span
                     className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200"
-                    style={{ backgroundColor: openFaq === i ? RED : "#F2F3F5" }}
+                    style={{ backgroundColor: openFaq === i ? ACCENT : "#F3EEE7" }}
                   >
                     <svg
                       viewBox="0 0 20 20"
@@ -405,7 +415,7 @@ export default function HarborFreightRewardLander() {
                     >
                       <path
                         d="M5 8l5 5 5-5"
-                        stroke={openFaq === i ? "#fff" : INK}
+                        stroke={openFaq === i ? "#FFFFFF" : INK}
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -425,53 +435,26 @@ export default function HarborFreightRewardLander() {
       </section>
 
       {/* ── FINALE ──────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ background: `linear-gradient(170deg, ${RED_BRIGHT} 0%, ${RED} 50%, ${RED_DEEP} 100%)` }}
-      >
-        {[
-          { l: "6%", s: 5, d: 7, delay: 0 },
-          { l: "16%", s: 4, d: 9, delay: 2.2 },
-          { l: "28%", s: 6, d: 8, delay: 1.1 },
-          { l: "42%", s: 4, d: 10, delay: 3.4 },
-          { l: "58%", s: 5, d: 7.5, delay: 0.6 },
-          { l: "70%", s: 4, d: 9.5, delay: 2.8 },
-          { l: "82%", s: 6, d: 8.5, delay: 1.8 },
-          { l: "92%", s: 4, d: 7, delay: 4 },
-        ].map((sp, i) => (
-          <span
-            key={i}
-            className="spark"
-            style={{
-              left: sp.l,
-              width: sp.s,
-              height: sp.s,
-              animationDuration: `${sp.d}s`,
-              animationDelay: `${sp.delay}s`,
-            }}
-            aria-hidden="true"
-          />
-        ))}
-        <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: "#F8938C", opacity: 0.35 }} />
-        <div
-          className="orb w-80 h-80 -bottom-24 -right-16"
-          style={{ backgroundColor: "#5E0A0E", animationDelay: "-5s" }}
-        />
+      <section className="relative overflow-hidden" style={{ background: HERO_GRADIENT }}>
+        <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: EVERGREEN, opacity: 0.45 }} />
+        <div className="orb w-80 h-80 -bottom-24 -right-16" style={{ backgroundColor: SPARK_BLUSH, opacity: 0.2, animationDelay: "-5s" }} />
+        <div className="drifter left-[10%] top-[20%]" style={{ animationDelay: "-2s" }}>
+          <Icon d={SNOWFLAKE_ICON} color="#FFFFFF" className="w-8 h-8" />
+        </div>
+        <div className="drifter right-[12%] bottom-[22%]" style={{ animationDelay: "-6s" }}>
+          <Icon d={TREE_ICON} color="#FFFFFF" className="w-9 h-9" />
+        </div>
 
         <div className="relative mx-auto max-w-4xl px-6 py-20 md:py-28 text-center text-white">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-sm font-medium">
-              <span className="w-2 h-2 rounded-full bg-green-400 pulse-dot" />
-              Applications Open
-            </span>
-            <h2 className="mt-6 font-black tracking-tight text-4xl md:text-6xl leading-[1.05] text-balance">
-              Ready to Start Saving?
-            </h2>
-            <p className="mt-4 text-white/85 text-lg max-w-xl mx-auto leading-relaxed text-pretty">
-              Join thousands of shoppers who have already claimed their discount code. Your savings are just a few clicks
-              away.
-            </p>
-          </div>
+          <StatusBadge />
+          <h2 className="mt-6 font-black tracking-tight text-4xl md:text-6xl leading-[1.05] text-balance">
+            Ready to Start Saving This Black Friday?
+          </h2>
+          <p className="mt-4 text-lg max-w-xl mx-auto leading-relaxed text-pretty text-white/85">
+            {
+              "Join thousands of shoppers who have already claimed their discount code. Your Harbor Freight savings are just a few clicks away."
+            }
+          </p>
 
           <div className="mt-12">
             <CTAButton large>Apply Now</CTAButton>

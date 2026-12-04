@@ -38,7 +38,7 @@ const STEPS = [
   { t: "Enter your email", d: "Quick 30-second signup process.", icon: "M3 7l9 6 9-6 M3.5 5.5h17v13h-17z" },
   {
     t: "Complete the survey",
-    d: "Share your holiday shopping preferences.",
+    d: "Share your shopping preferences.",
     icon: "M5 6a2 2 0 012-2h10a2 2 0 012 2v13a2 2 0 01-2 2H7a2 2 0 01-2-2V6z M9 10h6 M9 14h6",
   },
   {
@@ -48,14 +48,14 @@ const STEPS = [
   },
   {
     t: "Receive your discount",
-    d: "Delivered straight to your inbox — just in time for Black Friday.",
+    d: "Delivered straight to your inbox — just in time for Christmas.",
     icon: "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 01-10 0V4z M7 6H4v1a4 4 0 004 4 M17 6h3v1a4 4 0 01-4 4",
   },
 ]
 
 const CATEGORIES = [
   {
-    t: "Black Friday Power Tools",
+    t: "Power Tools",
     d: "Cordless drills, impact drivers, saws, and air tools — stock the workshop with the gear you've had your eye on all year.",
     icon: WRENCH_ICON,
   },
@@ -70,7 +70,7 @@ const CATEGORIES = [
     icon: CAR_ICON,
   },
   {
-    t: "Christmas Gifts & Stocking Stuffers",
+    t: "Gifts & Stocking Stuffers",
     d: "Socket sets, multitools, headlamps, and tape measures that make easy, practical gifts for every DIYer on your list.",
     icon: STOCKING_ICON,
   },
@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: "How long do they take?",
-    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two — plenty of time before Black Friday.",
+    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two — plenty of time before Christmas.",
   },
 ]
 
@@ -283,7 +283,7 @@ export default function HarborFreightRewardLander() {
           </h1>
           <p className="mt-6 text-lg md:text-xl max-w-xl mx-auto leading-relaxed text-pretty text-white/85">
             {
-              "Discover how shoppers are unlocking hidden Harbor Freight discounts this Black Friday and Christmas — on power tools, tool storage, garage gear, and stocking stuffers."
+              "Discover how shoppers are unlocking hidden Harbor Freight discounts on power tools, tool storage, garage gear, and stocking stuffers this holiday season."
             }
           </p>
           <div className="mt-9 flex items-center justify-center gap-x-5 gap-y-9 flex-wrap">
@@ -349,13 +349,13 @@ export default function HarborFreightRewardLander() {
       <section style={{ backgroundColor: SECTION_TINT }}>
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20 text-center">
           <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: EVERGREEN }}>
-            Black Friday &amp; Christmas Style
+            Holiday Savings
           </div>
           <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
-            What You Can Do With Your Discount This Black Friday
+            What You Can Do With Your Discount This Holiday Season
           </h2>
 
-          <div className="mt-12 grid sm:grid-cols-2 gap-5 text-left">
+          <div className="mt-12 grid md:grid-cols-2 gap-5 text-left">
             {CATEGORIES.map((c, i) => (
               <div
                 key={c.t}
@@ -375,8 +375,8 @@ export default function HarborFreightRewardLander() {
                     <Icon d={c.icon} className="w-7 h-7" />
                   </div>
                 </div>
-                <div className="relative">
-                  <h3 className="font-bold text-2xl">{c.t}</h3>
+                <div className="relative min-w-0">
+                  <h3 className="font-bold text-2xl text-balance">{c.t}</h3>
                   <p className="mt-2 text-gray-600 leading-relaxed">{c.d}</p>
                 </div>
               </div>
@@ -448,11 +448,11 @@ export default function HarborFreightRewardLander() {
         <div className="relative mx-auto max-w-4xl px-6 py-20 md:py-28 text-center text-white">
           <StatusBadge />
           <h2 className="mt-6 font-black tracking-tight text-4xl md:text-6xl leading-[1.05] text-balance">
-            Ready to Start Saving This Black Friday?
+            Ready to Start Saving This Holiday Season?
           </h2>
           <p className="mt-4 text-lg max-w-xl mx-auto leading-relaxed text-pretty text-white/85">
             {
-              "Join thousands of shoppers who have already claimed their discount code. Your Harbor Freight savings are just a few clicks away."
+              "Join thousands of shoppers who have already claimed their discount code before Christmas. Your Harbor Freight savings are just a few clicks away."
             }
           </p>
 

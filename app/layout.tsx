@@ -13,7 +13,7 @@ const SITE_URL = "https://www.harborfreightdiscounts.com"
 const SITE_NAME = "Harbor Freight Discounts"
 const TITLE = "The Harbor Freight Discounts They Don't Advertise"
 const DESCRIPTION =
-  "Discover how shoppers are unlocking hidden Harbor Freight discounts this Black Friday and Christmas — on power tools, tool storage, garage gear, and stocking stuffers. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
+  "Discover how shoppers are unlocking hidden Harbor Freight discounts on power tools, tool storage, garage gear, and stocking stuffers this holiday season. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     "Harbor Freight discount code",
     "Harbor Freight coupon",
     "Harbor Freight promo code",
-    "Harbor Freight Black Friday",
-    "Harbor Freight Black Friday deals",
+    "Harbor Freight Christmas deals",
+    "Harbor Freight holiday sale",
     "Harbor Freight power tools",
     "Harbor Freight tool storage",
     "Harbor Freight tool chest",
     "Harbor Freight automotive",
     "Harbor Freight floor jack",
-    "Harbor Freight Christmas gifts",
+    "Harbor Freight gift ideas",
     "Harbor Freight stocking stuffers",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1376,
         height: 768,
-        alt: "Christmas flat-lay of a cordless drill, a red tool chest drawer of wrenches and sockets, a floor jack, a work light, a stocking of hand tools, and a gift box on a deep red background",
+        alt: "Flat-lay of a cordless drill, a red tool chest drawer of wrenches and sockets, a floor jack, a work light, a stocking of hand tools, and a gift box on a deep red background",
       },
     ],
   },
